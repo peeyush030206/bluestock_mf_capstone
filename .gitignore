@@ -1,0 +1,16 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+*.zip
+*.bundle
+*.xlsx
+*.db
+*.csv
+*.log
+.ipynb_checkpoints/
+reports/local/
+data/raw/live_by_code/
+practice/
+.DS_Store

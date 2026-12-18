@@ -1,0 +1,32 @@
+{
+  "01_fund_master.csv": {
+    "sha256": "1cb91d57c3912c50e27b48b6d373f293f78bd2edb12cab9496d30bab2c9dca2f"
+  },
+  "02_nav_history.csv": {
+    "sha256": "d0e6caf7149788015b719dda1f84d95e79fc72381f9b7702b8f7bde85d93b91b"
+  },
+  "03_aum_by_fund_house.csv": {
+    "sha256": "9a087f59b44e9321af4d586d1b905969e38aa18c1200b23de1b63ba2632a9c33"
+  },
+  "04_monthly_sip_inflows.csv": {
+    "sha256": "dbb2f03c2dee75c4391ff07261c325e17e55ea4cb4d231d6149793da9648c2de"
+  },
+  "05_category_inflows.csv": {
+    "sha256": "443dc96e072066ce6246abbfac27989792cac17a784cf61697e83b01f8e18675"
+  },
+  "06_industry_folio_count.csv": {
+    "sha256": "b40e9d848716a99c40d0c843989526b7bda92e72f0ce964b890993b93e57cb67"
+  },
+  "07_scheme_performance.csv": {
+    "sha256": "87088b49bf49587f729673ed9bda0cfee1dd72194160f609f0d133a74c54a702"
+  },
+  "08_investor_transactions.csv": {
+    "sha256": "bf7327d34056ac67db3032c992a41ef1f9af2d7423788cf67ad67b4d092e67ba"
+  },
+  "09_portfolio_holdings.csv": {
+    "sha256": "2eb072f61852fcadead305edf78e8dde556e112e6ca0f33beed7c17cd9ec3571"
+  },
+  "10_benchmark_indices.csv": {
+    "sha256": "0aa6ec112dc9416120cb18b976b69fac3e2404b68b0dcd15fa74832c2f70f507"
+  }
+}
