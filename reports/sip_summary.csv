@@ -1,0 +1,3 @@
+Rule,Eligible,At risk,Continuous,Continuity rate
+Any gap > 35 days,1362,1361,1,0.000734214390602
+Average gap > 35 days,1362,1332,30,0.0220264317181
