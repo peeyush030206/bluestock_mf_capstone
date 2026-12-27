@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bluestock | Mutual fund analytics · Peeyush Kandale</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fb;color:#152851;font:16px "Inter","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+:root{--blue:#354ad1;--teal:#007e79;--ink:#152851;--slate:#506180;--line:#dce4f2}
+button,select{font:inherit;color:inherit;cursor:pointer}button{border:none;background:none}button:focus-visible,select:focus-visible,tr:focus-visible,[tabindex]:focus-visible{outline:3px solid #eb9c32;outline-offset:-2px}
+#app{width:1600px;height:1000px;transform-origin:top left;background:#f2f5fb;position:relative;margin:auto;overflow:hidden}
+header{background:#fff;border-top:5px solid var(--blue);border-bottom:1px solid var(--line);height:80px;padding:0 30px;display:flex;align-items:center;gap:46px}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:bold;letter-spacing:-.7px}.brand img{width:59px}.brand small{display:block;font-size:10.5px;letter-spacing:1.7px;color:var(--blue);margin-top:2px}
+nav{display:flex;height:100%;gap:9px;flex-grow:1;align-items:stretch}
+nav button{border-bottom:4px solid transparent;font-size:16px;color:var(--slate);padding:4px 19px 0;font-weight:700}
+nav button.active,nav button:hover{border-color:var(--blue);color:var(--blue);background:linear-gradient(white,#f0f3ff)}
+nav em{font:700 12px Inter,Arial;color:#7889a6;margin-right:9px;letter-spacing:.3px}.active em{color:var(--blue)}
+.by{display:flex;gap:12px;align-items:center;font-size:15px;font-weight:700}.by small{display:block;color:var(--slate);font-size:13px;font-weight:400;margin-top:4px}.mark{border-radius:50%;background:#e8edff;color:var(--blue);display:grid;place-items:center;font-size:15px;height:42px;width:42px}
+main{padding:0 28px}
+.toolbar,.filters,.between{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.toolbar{height:111px}h1,h2,h3,p{margin:0}h1{font-size:31px;font-weight:700;line-height:1.2;letter-spacing:-1.2px}
+.desc{font-size:15px;color:var(--slate);margin-top:7px}
+.filters{align-items:flex-end;gap:12px}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:var(--slate)}
+select,.reset,.open,.close{font-size:15px;font-weight:600;color:var(--ink);border-radius:9px;padding:0 12px;border:1px solid #cfd9eb;background:white;height:41px;min-width:126px}
+.reset,.open,.close{min-width:0;color:var(--blue);font-size:14px}.reset:hover,.open:hover,.close:hover,select:hover{border-color:var(--blue);background:#eaf0ff}
+#stats{height:115px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tile,section{border-radius:15px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 3px #17296106;min-width:0}
+.tile{padding:15px 20px;position:relative;overflow:hidden}.tile .key{font-weight:700;color:#445777;font-size:14px}.tile .key:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:9px;background:var(--accent)}
+.big{font-size:31px;letter-spacing:-1px;line-height:1.2;font-weight:700;margin:5px 0;color:var(--ink)}.big small{font-size:17px;letter-spacing:0;color:var(--slate)}.big.long{font-size:20px;letter-spacing:-.4px;line-height:37px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.tile .hint{color:var(--slate);font-size:13.5px}.hint b{color:var(--accent)}
+#views{display:grid;height:616px;gap:17px;margin-top:18px;grid-template-rows:100%;grid-template-columns:1.25fr 1fr}
+#views.pg1{grid-template-columns:1fr 1.13fr;grid-template-rows:300px 299px}
+#views.pg2{grid-template-columns:1.1fr .95fr 1.05fr;grid-template-rows:300px 299px}
+#views.pg3{grid-template-columns:2fr 1fr;grid-template-rows:224px 375px}
+section{padding:19px 22px 15px;display:flex;flex-direction:column;min-height:0;overflow:hidden;position:relative}
+h2{font-size:19px;letter-spacing:-.42px;line-height:1.3}section .sub{font-size:14px;color:var(--slate);margin-top:4px;line-height:1.4}
+.chart{flex:1;min-height:0;position:relative;margin-top:7px}
+.chart>svg{display:block;width:100%;height:100%;overflow:visible}svg text{font-family:inherit;font-size:13.5px;fill:var(--slate)}
+.chart .label{font-weight:700;fill:var(--ink)}
+.legend,.sublegend{display:flex;align-items:center;gap:16px;font-size:13.5px;color:var(--slate);font-weight:600}.legend span{white-space:nowrap}
+.keydot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:var(--clr)}
+.annotation{font-size:14px;color:#2a4270;padding:13px 15px;background:#f1f5ff;line-height:1.5;border-radius:8px;margin-top:11px}.annotation strong{color:var(--blue)}
+.annotation.mint{background:#e8f6f3}.mint strong{color:#006d68}
+footer{height:60px;display:flex;align-items:center;gap:16px;color:#475c7c;font-size:13.5px;line-height:1.4}
+footer span{flex:1}footer b{min-width:60px;font-size:13px;letter-spacing:1px;color:#4f6384;text-align:right}
+#tip{position:fixed;z-index:10000;max-width:355px;border-radius:9px;box-shadow:0 8px 20px #18234a35;padding:11px 14px;font:14px/1.55 Inter,Arial,sans-serif;color:white;background:#12274bf5;white-space:pre-line;pointer-events:none}
+[data-click]{cursor:pointer}.hpoint .cross{visibility:hidden;pointer-events:none}.hpoint:hover .cross{visibility:visible}.hoverable:hover{stroke:var(--ink);stroke-width:2}
+.table{height:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:#b5c5e6 #f5f7fe}
+table{border-spacing:0;border-collapse:separate;font-size:14px;width:100%;text-align:right}
+th{height:32px;font-size:13px;position:sticky;top:0;background:#edf2fc;z-index:1;color:#385078;padding:4px 10px;white-space:nowrap}
+th button{padding:0;font-weight:700}
+td{height:30px;border-bottom:1px solid #e7edf7;padding:3px 10px;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}
+tr.pick td{background:#e8efff;color:#223db3}tr.pick td:first-child{box-shadow:inset 3px 0 var(--blue)}
+tr:hover td{background:#edf6ff}td button{color:var(--blue);font-weight:bold;font-size:13px}
+.sct{display:inline-block;vertical-align:middle;color:#00453e;font-size:13px;font-weight:700;min-width:58px;background:#ddf5ed;border-radius:5px;padding:3px 6px}
+.blur{color:#5f7293;font-weight:400;font-size:13px;margin-left:13px}
+#ranks{grid-column:1/-1;padding-top:14px;padding-bottom:9px}
+.open,.close{height:32px}.empty{font-size:18px;color:var(--slate);display:grid;place-items:center;height:100%}
+#detail{position:absolute;inset:0;display:grid;place-items:center;background:#07163795;z-index:22}#detail[hidden]{display:none}
+#detail section{width:1410px;height:824px;padding:32px 37px;box-shadow:0 20px 90px #07183f35}
+#detail h1{font-size:28px}#detail h3{margin-top:18px}#detail .filters{align-items:center}
+.numbers{display:flex;justify-content:space-between;gap:20px;font-size:15px;color:var(--slate);border-radius:10px;background:#eff3ff;padding:17px 20px;margin:22px 0 4px}
+.numbers b{display:block;font-size:23px;color:var(--ink);margin-top:6px}
+#detail .chart{min-height:300px}
+[hidden]{display:none!important}
+@media(max-width:960px){body{overflow:auto}}
+@page{size:1600px 1000px;margin:0}
+@media print{html,body{width:1600px;height:1000px;background:#f2f5fb!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}#app{transform:none!important;zoom:1!important}#tip{display:none!important}#app .table{overflow:hidden}}
+</style></head>
+<body><div id="app">
+<header><div class="brand"><img src="data:image/webp;base64,@@ICON@@" alt=""><div>BLUESTOCK<small>MUTUAL FUNDS</small></div></div>
+<nav aria-label="Report pages"></nav>
+<div class="by"><div class="mark">PK</div><div>Peeyush Kandale<small>Data analyst capstone</small></div></div></header>
+<main>
+<div class="toolbar"><div><h1 id="title"></h1><p class="desc"></p></div><div id="filters" class="filters"></div></div>
+<div id="stats"></div><div id="views"></div><footer><span></span><b></b></footer>
+</main>
+<div id="detail" role="dialog" aria-modal="true" aria-label="Fund NAV detail" hidden></div>
+</div><div id="tip" role="status" hidden></div>
+<script>
+const D=@@JSON@@;
+const $=s=>document.querySelector(s), blue='#354AD1',teal='#007E79',orange='#CE631A',violet='#7844BC',ink='#152851',slate='#506180',grid='#DFE6F3',tint='#A8BAF8',palette=[blue,teal,orange,violet];
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d}),sum=a=>a.reduce((s,v)=>s+v,0),uniq=a=>[...new Set(a)].sort(),av=a=>sum(a)/a.length;
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const names=['Industry overview','Fund performance','Investor analytics','SIP & market trends'], ticks=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const month=v=>ticks[+v.slice(5,7)-1]+' '+v.slice(0,4), short=v=>ticks[+v.slice(5,7)-1]+' ’'+v.slice(2,4);
+const tip=v=>' data-tip="'+esc(v)+'" ',num=(x,d=1)=>fmt(x,d),txt=(x,y,s,anchor='middle',style='')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" style="'+style+'">'+esc(s)+'</text>';
+const line=(x,y,x2,y2,col=grid,attrs='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" '+attrs+'/>';
+const rect=(x,y,w,h,c,attr='',rad=0)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" rx="'+rad+'" fill="'+c+'" '+attr+'/>';
+const dot=(x,y,r,col,attr='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" '+attr+'/>';
+const route=(pts,c,w=3)=>'<path d="M'+pts.map(v=>v.join(',')).join(' L')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+const legend=a=>'<div class="legend">'+a.map(([s,c])=>'<span><i class="keydot" style="--clr:'+c+'"></i>'+esc(s)+'</span>').join('')+'</div>';
+function svg(id,fn){let host=$('#'+id+' .chart'),w=host.clientWidth,h=host.clientHeight;host.innerHTML='<svg role="img" aria-label="'+esc($('#'+id+' h2').textContent)+'" viewBox="0 0 '+w+' '+h+'">'+fn(w,h)+'</svg>'}
+function panel(id,title,sub,extra='',style='',ann=''){
+ $('#views').insertAdjacentHTML('beforeend','<section id="'+id+'" style="'+style+'"><div class="between"><h2>'+title+'</h2>'+extra+'</div>'+(sub?'<p class="sub">'+sub+'</p>':'')+'<div class="chart"></div>'+ann+'</section>')
+}
+function cards(arr){
+ $('#stats').innerHTML=arr.map(([title,val,s],j)=>'<div class="tile" style="--accent:'+palette[j]+'"><div class="key">'+title+'</div><div class="big '+(val.includes('·')||val.replace(/<.*?>/g,'').length>21?'long':'')+'"'+tip(val.replace(/<.*?>/g,''))+'>'+val+'</div><div class="hint">'+s+'</div></div>').join('')
+}
+function foot(s){$('footer span').innerHTML=s;$('footer b').textContent='0'+(page+1)+' / 04'}
+function filt(id,label,values,def='All',width=152,format=x=>x){
+ let l=document.createElement('label'),s=document.createElement('select');l.textContent=label;s.style.width=width+'px';s.id=id;
+ for(let x of def==='All'?['All',...values]:values)s.add(new Option(x==='All'?'All':format(x),x));
+ s.value=def;s.onchange=()=>{selected=null;draw()};l.append(s);$('#filters').append(l)
+}
+const val=id=>$('#'+id).value,ok=(id,v)=>val(id)==='All'||val(id)===v, change=x=>(x>=0?'+':'−')+fmt(Math.abs(x),1)+'%';
+let page=0,selected=null,sort='Points',asc=false;
+let home=()=>{ $('#detail').hidden=true;$('#detail').innerHTML='';$('#tip').hidden=true };
+function init(n){
+ home();page=n;selected=null;sort='Points';asc=false;$('#title').textContent=names[n];$('#filters').replaceChildren();
+ $('nav').innerHTML=names.map((v,i)=>'<button onclick="init('+i+')" class="'+(n===i?'active':'')+'" aria-current="'+(n===i?'page':'false')+'"><em>0'+(i+1)+'</em>'+v+'</button>').join('');
+ $('.desc').textContent=['December 2025 indicators and historical assets under management','Choose a plan in the scorecard or select a bubble to inspect its NAV.','Transaction sample from 1 January 2024 to 30 May 2025','Monthly contributions and market closes, with FY25 category flows'][n];
+ if(n===0){filt('trend','Industry trend year',uniq(D.ind.map(z=>z.Year)),'All',182);filt('snapshot','AMC snapshot',uniq(D.houses.map(z=>z.Snapshot)),'2025-12',180,month)}
+ if(n===1){for(const [key,l,w] of [['House','Fund house',156],['Category','Category',128],['Segment','Fund segment',165],['Plan','Plan',123]])filt(key,l,uniq(D.funds.map(x=>x[key])),'All',w)}
+ if(n===2){['State','Age group','City tier'].forEach((s,i)=>filt('s'+i,s,uniq(D.tx.map(x=>x[i])),'All',i===0?200:140))}
+ if(n===3){filt('market','Market year',uniq(D.ind.map(d=>d.Year)),'All',163);filt('flowcat','FY25 category',uniq(D.flows.map(z=>z.Category)),'All',217)}
+ $('#filters').insertAdjacentHTML('beforeend','<button class="reset" onclick="init(page)">Reset</button>');draw()
+}
+function draw(){
+ $('#tip').hidden=true;$('#views').className='pg'+page;$('#views').replaceChildren();$('#stats').replaceChildren();
+ [overview,fundPage,investors,market][page]()
+}
+function bars(id,rows,config={}){
+ svg(id,(W,H)=>{
+ let L=config.left||132,R=config.right||83,B=6,T=7,s='',step=(H-T-B)/rows.length,span=W-L-R,bw=Math.min(step*.57,34),max=Math.max(...rows.map(v=>v[1])),formatter=config.fmt||((x)=>fmt(x,2));
+ rows.forEach(([title,v,desc],i)=>{
+ let y=T+step*(i+.5),w=span*v/max,c=config.col||blue;
+ s+='<g '+tip(title+'\n'+desc)+'>'+txt(L-15,y+5,title,'end','font-size:14px;'+(i===0&&!config.same?'font-weight:700;fill:'+ink:''))+rect(L,y-bw/2,span,bw,'#f0f3fa','',4)+rect(L,y-bw/2,w,bw,(config.same?c:i===0?teal:c),'class="hoverable"',4)+txt(W-3,y+5,formatter(v),'end','fill:'+ink+';font-weight:bold;font-size:14px')+rect(0,y-step/2,W,step,'transparent')+'</g>'
+ });return s})
+}
+function series(id,dates,lines,opt={}){
+ svg(id,(W,H)=>{
+ let L=opt.l||53,R=opt.r||27,T=opt.t||16,B=33,end=H-B,w=W-L-R,h=end-T,s='',n=dates.length;
+ let low=opt.min??0,hi=opt.max,gridN=opt.n||4;
+ let x=i=>L+i*w/(n-1),y=v=>end-h*(v-low)/(hi-low);
+ for(let k=0;k<=gridN;k++){let v=low+(hi-low)*k/gridN,pos=y(v);s+=line(L,pos,W-R,pos)+txt(L-12,pos+5,fmt(v),'end')}
+ const steps=opt.ticks||Math.ceil(n/Math.max(2,Math.floor(w/87)));
+ for(let i=0;i<n;i++)if(i%steps===0&&i<=n-1-Math.max(1,steps*.95)||i===n-1)s+=txt(x(i),end+24,short(dates[i]),i===0?'start':i===n-1?'end':'middle');
+ if(opt.base)s+=line(L,y(opt.base),W-R,y(opt.base),'#8A9BBF','stroke-dasharray="5 5"');
+ for(let j=0;j<lines.length;j++){
+   let [title,values,c]=lines[j],pts=values.map((a,i)=>[x(i),y(a)]);
+   if(opt.fill&&j===0)s+='<defs><linearGradient id="g'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+c+'" stop-opacity=".21"/><stop offset="100%" stop-color="'+c+'" stop-opacity=".015"/></linearGradient></defs><path d="M'+pts.map(p=>p.join(',')).join(' L')+' L'+x(n-1)+','+end+' L'+x(0)+','+end+'Z" fill="url(#g'+id+')"/>';
+   s+=route(pts,c,opt.thick||3.25);
+   pts.forEach(([a,b],i)=>{if(opt.marks||i===0||i===n-1)s+=dot(a,b,i===n-1||i===0?5.5:3.7,c,'stroke="white" stroke-width="1.8"')});
+   if(opt.note)for(let i of opt.note){let v=values[i],x0=x(i),y0=y(v),pad=opt.markBelow?22:-15;s+=txt(x0,y0+pad,fmt(v,opt.dp??2),i===0?'start':i===n-1?'end':'middle','font-size:15px;font-weight:700;fill:'+c+';stroke:white;stroke-width:4;paint-order:stroke')}
+   if(opt.ends)s+=txt(W-4,Math.max(16,Math.min(end,y(values.at(-1))+4))+(j===0&&Math.abs(y(lines[0][1].at(-1))-y(lines[1][1].at(-1)))<17?-15:0),fmt(values.at(-1),1),'end','fill:'+c+';font-weight:700')
+ }
+ for(let i=0;i<n;i++){let a=i===0?L:(x(i-1)+x(i))/2,b=i===n-1?W-R:(x(i)+x(i+1))/2;
+ let desc=(dates[i].length>7?dates[i].slice(8)+" ":"")+month(dates[i])+'\n'+lines.map(([title,v])=>title+'   '+fmt(v[i],opt.dp??2)).join('\n')+(opt.extra?'\n'+opt.extra(i):'');
+ s+='<g class="hpoint" '+tip(desc)+'>'+rect(a,T,b-a,h,'transparent')+line(x(i),T,x(i),end,'#7889a3','class="cross" stroke-dasharray="4 4"')+'</g>'}
+ return s})
+}
+function overview(){
+ const full=D.ind,end=full.at(-1),cur=full.filter(x=>ok('trend',x.Year)),hs=D.houses.filter(x=>x.Snapshot===val('snapshot')).sort((a,b)=>b.Assets-a.Assets),tot=sum(hs.map(z=>z.Assets)),top=hs[0];
+ cards([['Industry AUM','₹'+fmt(end.Assets,2)+' <small>lakh cr</small>','<b>'+change(100*(end.Assets/full[35].Assets-1))+'</b> year on year &nbsp; · &nbsp; Brief ₹81 lakh cr'],['Monthly SIP inflow','₹'+fmt(end.SipCr)+' <small>cr</small>','<b>'+change((end.SipCr/full[35].SipCr-1)*100)+'</b> year on year'],['Investor folios',fmt(end.CourseFolios,2)+' <small>cr</small>','<b>+'+fmt(end.CourseFolios-full[35].CourseFolios,2)+' cr</b> since December 2024'],['Schemes',fmt(end.Schemes),'<b>+'+fmt(end.Schemes-full[35].Schemes)+'</b> compared with December 2024']]);
+ const a=cur[0],z=cur.at(-1),p=cur.reduce((u,v)=>u.Assets>v.Assets?u:v),gain=100*(z.Assets/a.Assets-1);
+ panel('industry','Industry assets at month end','₹ lakh crore  ·  '+month(a.Month)+' – '+month(z.Month),legend([['Industry AUM',blue]]),'','<div class="annotation"><strong>'+change(gain)+'</strong> from '+month(a.Month)+' to '+month(z.Month)+'. Assets peaked at ₹'+fmt(p.Assets,2)+' lakh crore in '+month(p.Month)+'.</div>');
+ panel('amc','Assets by fund house','₹ lakh crore  ·  '+month(val('snapshot'))+'  ·  Ten fund houses','','','<div class="annotation mint"><strong>'+top.House+'</strong> held '+fmt(top.Assets*100/tot,1)+'% of the ten houses’ combined ₹'+fmt(tot,2)+' lakh crore.</div>');
+ let low=Math.floor((Math.min(...cur.map(d=>d.Assets))-2)/10)*10,hi=Math.ceil((p.Assets+4)/10)*10;
+ series('industry',cur.map(z=>z.Month),[['Assets (₹ lakh cr)',cur.map(z=>z.Assets),blue]],{fill:true,min:low,max:hi,n:Math.min(6,(hi-low)/5),ticks:cur.length>12?6:2,note:cur.length>12?[0,11,23,35,47]:[0,11],extra:i=>'Schemes   '+fmt(cur[i].Schemes)});
+ bars('amc',hs.map(h=>[h.House,h.Assets,'₹'+fmt(h.Assets,2)+' lakh crore\n'+h.Plans+' schemes']),{left:124,right:68});
+ foot('The brief quotes ₹81 lakh crore. The AMFI series shows ₹80.23 lakh crore for December 2025. Folios and SIP inflows come from the course data.')
+}
+function choose(code,scroll=true){
+ let st=$('.table')?.scrollTop||0;
+ selected=String(code);draw();
+ if(!$('.table'))return;
+ let a=$('tr.pick');$('.table').scrollTop=st;
+ if(scroll&&a){let t=a.offsetTop,base=$('.table').offsetTop+$('.table').scrollTop;if(t<base+32||t+32>base+$('.table').clientHeight)$('.table').scrollTop=t-64}
+}
+function sortTable(key){asc=sort===key?!asc:['Fund','Position','ExpensePct','RiskPct'].includes(key);sort=key;draw()}
+function fundPage(){
+ let a=D.funds.filter(x=>['House','Category','Segment','Plan'].every(k=>ok(k,x[k]))).sort((a,b)=>a.Position-b.Position);
+ if(!a.length){$('#stats').innerHTML='<div class="tile empty" style="grid-column:1/-1">No plans match these filters. Use Reset or select a different combination.</div>';foot('No matching fund plans.');return}
+ let f=a.find(x=>x.amfi_code===selected)||a[0];selected=f.amfi_code;
+ const cash='₹'+fmt(f.AumCr)+' cr';
+ cards([['Matching plans',fmt(a.length)+' <small>of 40 plans</small>','Across <b>'+new Set(a.map(x=>x.House)).size+'</b> fund '+(new Set(a.map(x=>x.House)).size===1?'house':'houses')],['Selected plan',esc(f.Fund),'AMFI '+selected+' &nbsp; · &nbsp; '+f.Plan+' &nbsp; · &nbsp; '+cash],['Three-year CAGR',fmt(f.CAGR3,2)+'%','Annualised volatility <b>'+fmt(f.RiskPct,2)+'%</b>'],['Fund score',fmt(f.Points,2)+' <small>/ 100</small>','Rank <b>'+f.Position+'</b> of 40 across all plans']]);
+ panel('risk','Return and volatility','Horizontal axis shows three-year CAGR. Bubble area represents AUM.',legend([['Equity',blue],['Debt',teal],['Selected',orange]]));
+ panel('idx','NAV vs Nifty 100','Month-end values indexed to 100 on 3 January 2022','<div class="between">'+legend([['Selected plan',blue],['Nifty 100',teal]])+'<button class="open" onclick="showDetail(selected)">NAV detail →</button></div>');
+ panel('ranks','Fund scorecard <span class="blur">Select a column to sort or a plan to compare</span>','', '<span style="color:'+slate+';font-size:14px">'+a.length+(a.length===1?' plan':' plans')+' &nbsp; · &nbsp; D = Direct &nbsp; · &nbsp; R = Regular</span>');
+ svg('risk',(W,H)=>{
+ let l=64,r=W-27,b=H-33,t=16,x=v=>l+(v+15)/55*(r-l),y=v=>b-v/30*(b-t),s='';
+ for(let v=0;v<=30;v+=10)s+=line(l,y(v),r,y(v))+txt(l-12,y(v)+5,v+'%','end');
+ for(let v=-10;v<=40;v+=10)s+=line(x(v),t,x(v),b,v===0?'#97a6c4':grid,'stroke-dasharray="3 4"')+txt(x(v),b+23,(v<0?'−':'')+Math.abs(v)+'%');
+ s+='<g transform="translate(13,'+((b+t)/2)+') rotate(-90)">'+txt(0,0,'Volatility')+'</g>';
+ [...a].sort((u,v)=>u===f?1:v===f?-1:v.AumCr-u.AumCr).forEach(d=>{
+ let c=d===f?orange:d.Category==='Equity'?blue:teal,xx=x(d.CAGR3),yy=y(d.RiskPct),size=Math.sqrt(d.AumCr)*.064;
+ let desc=d.Fund+'\n3Y CAGR   '+fmt(d.CAGR3,2)+'%\nVolatility   '+fmt(d.RiskPct,2)+'%\nAUM   ₹'+fmt(d.AumCr)+' cr';
+ if(d===f)s+=dot(xx,yy,size+3,'none','stroke="'+orange+'" stroke-width="1.5"');
+ s+=dot(xx,yy,size,c,tip(desc)+' class="hoverable" fill-opacity="'+(d===f?1:.7)+'" stroke="white" stroke-width="1" data-click="pick" onclick="choose('+d.amfi_code+')"')
+ });return s});
+ const h=D.hist[selected],n=D.hist.N100,hi=Math.ceil((Math.max(...h,...n)+5)/40)*40;
+ series('idx',D.months,[['Plan',h,blue],['Nifty 100',n,teal]],{max:hi,ends:true,r:63,base:100,ticks:8,extra:i=>'Unit NAV   ₹'+fmt(D.nav[selected][i],4)});
+ const fields=[['Fund','Fund plan'],['Position','Rank'],['Points','Score'],['CAGR3','3Y CAGR'],['RiskPct','Volatility'],['SharpeValue','Sharpe'],['AlphaPct','Alpha'],['DrawdownPct','Drawdown'],['ExpensePct','Expense'],['AumCr','AUM (₹ cr)']];
+ a.sort((u,v)=>(asc?1:-1)*(sort==='Fund'?u.Fund.localeCompare(v.Fund):u[sort]-v[sort]));
+ let hdr=fields.map(([k,label])=>'<th aria-sort="'+(k===sort?asc?'ascending':'descending':'none')+'"><button onclick="sortTable(\''+k+'\')">'+label+(k===sort?(asc?' ↑':' ↓'):'')+'</button></th>').join('');
+ let rows=a.map(z=>'<tr tabindex="0" data-click="pick" onclick="choose('+z.amfi_code+',false)" onkeydown="if(event.key===\'Enter\'&&event.target===this)choose('+z.amfi_code+',false)" class="'+(z===f?'pick':'')+'">'+fields.map(([k])=>'<td'+(k==='Fund'?tip(z.Scheme+'\nAMFI '+z.amfi_code):'')+'>'+(k==='Fund'?esc(z.Fund):k==='Points'?'<span class="sct">'+fmt(z[k],2)+'</span>':fmt(z[k],['Position','AumCr'].includes(k)?0:2)+(['CAGR3','RiskPct','AlphaPct','DrawdownPct','ExpensePct'].includes(k)?'%':''))+'</td>').join('')+'<td><button onclick="event.stopPropagation();showDetail('+z.amfi_code+')" aria-label="NAV detail for '+esc(z.Fund)+'">Detail →</button></td></tr>').join('');
+ $('#ranks .chart').innerHTML='<div class="table"><table><thead><tr>'+hdr+'<th>NAV</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+ foot('Course NAVs through 29 May 2026. Scores combine three-year return (30%), Sharpe ratio (25%), alpha (20%), lower fees (15%) and smaller drawdowns (10%).')
+}
+function showDetail(code){
+ code=String(code);if(selected!==code)choose(code,false);
+ let f=D.funds.find(d=>d.amfi_code===code),host=$('#detail');$('#tip').hidden=true;
+ host.hidden=false;
+ host.innerHTML='<section id="daily"><div class="between"><div><h1>'+esc(f.Scheme)+'</h1><div class="desc">AMFI '+code+' &nbsp; · &nbsp; '+esc(f.Segment)+' &nbsp; · &nbsp; '+f.Plan+' &nbsp; · &nbsp; Rank '+f.Position+' of 40</div></div><div class="filters"><select id="dy" aria-label="NAV period" onchange="drawDaily()"><option value="All">All years</option>'+uniq(D.dates.map(d=>d.slice(0,4))).map(v=>'<option>'+v+'</option>').join('')+'</select><button class="close" onclick="home()">← Back to funds</button></div></div><div class="numbers">'+[['3Y CAGR',fmt(f.CAGR3,2)+'%'],['Volatility',fmt(f.RiskPct,2)+'%'],['Sharpe ratio',fmt(f.SharpeValue,2)],['Maximum drawdown',fmt(f.DrawdownPct,2)+'%'],['Expense ratio',fmt(f.ExpensePct,2)+'%']].map(v=>'<div>'+v[0]+'<b>'+v[1]+'</b></div>').join('')+'</div><div class="between" style="margin-top:21px"><h2>Daily NAV and benchmark</h2>'+legend([['Fund',blue],['Nifty 100',teal]])+'</div><p class="sub" id="dailycopy"></p><div class="chart"></div><div class="annotation" id="period"></div></section>';
+ $('#dy').focus({preventScroll:true});drawDaily()
+}
+function drawDaily(){
+ let idx=D.dates.map((d,i)=>i).filter(i=>ok('dy',D.dates[i].slice(0,4))),dt=idx.map(i=>D.dates[i]),raw=idx.map(i=>D.daily[selected][i]),be=idx.map(i=>D.daily.N100[i]);
+ let pct=vs=>100*(vs.at(-1)/vs[0]-1),rel=vs=>vs.map(z=>z*100/vs[0]),a=rel(raw),b=rel(be);
+ let hi=Math.ceil((Math.max(...a,...b)+2)/10)*10,low=Math.max(0,Math.floor((Math.min(...a,...b)-2)/10)*10);
+ const day=s=>Number(s.slice(-2))+' '+month(s);
+ $('#dailycopy').textContent=day(dt[0])+' – '+day(dt.at(-1))+'   ·   '+fmt(dt.length)+' trading days   ·   Both series start at 100. Hover for exact NAV and index values. The ratios above cover the full record.';
+ $('#period').innerHTML='Unit NAV moved from <strong>₹'+fmt(raw[0],4)+'</strong> to <strong>₹'+fmt(raw.at(-1),4)+'</strong>. The plan returned <strong>'+change(pct(raw))+'</strong> over this period, compared with <strong>'+change(pct(be))+'</strong> for the Nifty 100.';
+ series('daily',dt,[['Plan (indexed)',a,blue],['Nifty 100 (indexed)',b,teal]],{min:low,max:hi,n:5,ends:true,r:67,ticks:Math.ceil(idx.length/(idx.length<150?4:10)),base:100,thick:2.3,extra:i=>'Unit NAV   ₹'+fmt(raw[i],4)+'\nNifty 100 close   '+fmt(be[i],2)})
+}
+function investors(){
+ let a=D.tx.filter(t=>[0,1,2].every(i=>ok('s'+i,t[i]))),total=(rows,c)=>sum(rows.map(t=>t[c])),ct=total(a,6),gross=total(a,5),sips=a.filter(x=>x[4]==='SIP'),k=total(sips,6),out=total(a.filter(x=>x[4]==='Redemption'),5),net=gross-2*out;
+ if(!ct){$('#stats').innerHTML='<div class="tile empty" style="grid-column:1/-1">No transactions match these filters. Reset to see all transactions.</div>';foot('No matching transactions.');return}
+ const group=(rows,i,key)=>rows.filter(t=>t[i]===key),cr=x=>fmt(x/1e7,2),states=uniq(a.map(t=>t[0])).map(s=>[s,group(a,0,s)]).sort((x,y)=>total(y[1],5)-total(x[1],5));
+ cards([['Transactions',fmt(ct),'Across <b>'+states.length+'</b> '+(states.length===1?'state or territory':'states and territories')],['Gross amount','₹'+cr(gross)+' <small>cr</small>','All purchases and redemptions'],['Net investment',(net<0?'−':'')+'₹'+cr(Math.abs(net))+' <small>cr</small>','After <b>₹'+cr(out)+' cr</b> of redemptions'],['Average SIP payment',k?'₹'+fmt(total(sips,5)/k):'—','Mean of <b>'+fmt(k)+'</b> SIP payments']]);
+ panel('states','Transaction amount by state','Gross value in ₹ crore, including redemptions','','grid-row:1/3','<div class="annotation mint"><strong>'+esc(states[0][0])+'</strong> accounts for '+fmt(total(states[0][1],5)*100/gross,1)+'% of gross value in the selected sample.</div>');
+ panel('mix','Transaction mix','Share of transaction count');
+ panel('ages','Average SIP by age','Mean payment per transaction in ₹');
+ panel('volume','Monthly transaction volume','Number of transactions per calendar month',legend([['Transactions',blue]]),'grid-column:2/4');
+ bars('states',states.map(([s,r])=>[s,total(r,5)/1e7,'₹'+cr(total(r,5))+' crore\n'+fmt(total(r,6))+' transactions']),{left:140,right:71});
+ svg('mix',(W,H)=>{
+ let s='',cx=W*.231,cy=H/2,r=Math.min(cx*.72,H*.35),circ=Math.PI*2*r,run=0;
+ ['SIP','Lump sum','Redemption'].forEach((key,i)=>{
+  let chunk=group(a,4,key),count=total(chunk,6),p=count/ct,o=p*circ,info=tip(key+'\n'+fmt(count)+' transactions\n₹'+cr(total(chunk,5))+' crore'),yy=cy-53+53*i;
+  s+='<g '+info+'><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+palette[i]+'" stroke-width="'+(.355*r)+'" stroke-dasharray="'+Math.max(0,o-3)+' '+(circ-Math.max(0,o-3))+'" stroke-dashoffset="'+(-run)+'" transform="rotate(-90 '+cx+' '+cy+')" />'+rect(W*.498,yy-9,11,11,palette[i],'',3)+txt(W*.498+20,yy+1,key,'start','fill:'+ink+';font-weight:bold')+txt(W-1,yy+1,fmt(100*p,1)+'%','end','fill:'+ink+';font-weight:bold')+txt(W*.498+20,yy+20,fmt(count)+' transactions','start','font-size:12.5px')+rect(W*.48,yy-20,W*.52,44,'transparent')+'</g>';run+=o
+ });return s+txt(cx,cy,fmt(ct),'middle','fill:'+ink+';font-size:21px;font-weight:700')+txt(cx,cy+18,'total','middle','font-size:12px')});
+ if(k)bars('ages',uniq(sips.map(t=>t[1])).map(age=>{let r=group(sips,1,age),v=total(r,5)/total(r,6);return [age,v,'Mean ₹'+fmt(v,2)+'\n'+fmt(total(r,6))+' SIP payments']}),{left:64,right:75,same:true,fmt:v=>'₹'+fmt(v),col:teal});else $('#ages .chart').innerHTML='<div class="empty">No SIP transactions</div>';
+ let dt=uniq(D.tx.map(x=>x[3])),vol=dt.map(d=>total(group(a,3,d),6)),m=Math.max(...vol),unit=m>1000?100:m>250?25:m>70?10:m>40?5:1;
+ let l=Math.max(0,Math.floor((Math.min(...vol)-1)/unit)*unit),h=l+4*Math.ceil((m-l+1)/(4*unit))*unit;
+ series('volume',dt,[['Transactions',vol,blue]],{fill:true,marks:true,ticks:2,dp:0,min:l,max:h,l:60,extra:i=>'Gross amount   ₹'+fmt(total(group(a,3,dt[i]),5))});
+ foot('Net investment equals SIP and lump sum payments less redemptions. T30 covers the top 30 cities and B30 covers other locations. All figures describe the course sample.')
+}
+function market(){
+ let a=D.ind.filter(k=>ok('market',k.Year)),z=a.at(-1),q=D.flows.filter(d=>ok('flowcat',d.Category)),cats=uniq(q.map(x=>x.Category)),months=uniq(q.map(d=>d.Month)),totals=cats.map(k=>[k,sum(q.filter(d=>d.Category===k).map(v=>v.FlowCr))]).sort((a,b)=>b[1]-a[1]);
+ const last=month(z.Month),peak=[...a].sort((x,y)=>y.SipCr-x.SipCr)[0];
+ cards([['Monthly SIP inflow','₹'+fmt(z.SipCr)+' <small>cr</small>',last+(z===peak?' &nbsp; · &nbsp; <b>Period high</b>':'')],['Nifty 50 close',fmt(z.Nifty50,2)+' <small>pts</small>',last+' &nbsp; · &nbsp; Course benchmark'],['Active SIP accounts',fmt(z.Accounts,2)+' <small>cr</small>',last+' &nbsp; · &nbsp; Monthly snapshot'],['SIP account growth',z.AccountGrowth==null?'—':change(z.AccountGrowth),z.AccountGrowth==null?'Prior year outside this series':last+' vs '+month((+z.Year-1)+'-12')]]);
+ panel('combo','Monthly SIP inflow and Nifty 50','',legend([['SIP inflow in ₹ crore · left',blue],['Nifty 50 in points · right',teal]]),'grid-column:1/-1');
+ const c=v=>v>=30000?'#5D92E7':v>=7000?'#82B5EE':v>=4500?'#A5D1F5':v>=3000?'#C9E3FB':v>=1500?'#DFEDFF':'#F1F6FE';
+ panel('heat','Monthly net inflow by category','₹ crore  ·  FY25 runs from April 2024 through March 2025','<div class="legend" style="gap:4px">Lower &nbsp;'+[300,2100,3200,5200,9000,36000].map(v=>'<span style="height:13px;width:24px;border-radius:2px;background:'+c(v)+'"></span>').join('')+'&nbsp; Higher</div>');
+ let lead=totals[0];
+ panel('leaders',cats.length>1?'Top five categories by net inflow':'Selected category','FY25 total in ₹ crore','','','<div class="annotation mint"><strong>'+esc(lead[0])+'</strong> contributed '+fmt(lead[1]*100/sum(D.flows.map(t=>t.FlowCr)),1)+'% of net inflows across all 12 categories.</div>');
+ svg('combo',(W,H)=>{
+ let L=70,R=W-74,B=H-29,T=12,A=B-T,dx=(R-L)/a.length,x=i=>L+(i+.5)*dx,y=v=>B-A*v/36000,z=v=>B-A*(v-16000)/12000,bw=Math.min(36,dx*.65),s='';
+ for(let k=0;k<=3;k++){let yy=y(k*12000);s+=line(L,yy,R,yy)+txt(L-12,yy+5,fmt(k*12000),'end','fill:'+blue)+txt(R+12,yy+5,fmt(16000+k*4000),'start','fill:'+teal)}
+ let n=a.length;a.forEach((d,i)=>{s+=rect(x(i)-bw/2,y(d.SipCr),bw,B-y(d.SipCr),d===peak?blue:'#91a4f3','',2);if(n<=12||i%4===0||i===n-1)s+=txt(x(i),B+21,short(d.Month))});
+ s+=route(a.map((d,i)=>[x(i),z(d.Nifty50)]),teal,3);
+ a.forEach((d,i)=>{if(n<48||i%4===0||i===n-1)s+=dot(x(i),z(d.Nifty50),3.4,teal,'stroke="white" stroke-width="1"');
+ s+='<g class="hpoint" '+tip(month(d.Month)+'\nSIP inflow   ₹'+fmt(d.SipCr)+' crore\nNifty 50   '+fmt(d.Nifty50,2)+'\nAccounts   '+fmt(d.Accounts,2)+' crore')+'>'+rect(x(i)-dx/2,T,dx,A,'transparent')+line(x(i),T,x(i),B,slate,'class="cross" stroke-dasharray="4 4"')+'</g>'});return s
+ });
+ svg('heat',(W,H)=>{
+ let L=143,T=27,h=Math.min(34,(H-T)/cats.length),w=(W-L)/12,s='';
+ months.forEach((m,j)=>s+=txt(L+w*(j+.5),17,short(m),'middle','font-size:12.5px;font-weight:bold'));
+ totals.forEach(([cat,total],i)=>{
+ let y=T+h*i;s+=txt(L-10,y+h*.5+4.3,cat,'end','font-size:13.1px;font-weight:600;fill:'+ink);
+ months.forEach((m,j)=>{let x=L+w*j,v=q.find(r=>r.Category===cat&&r.Month===m).FlowCr;s+='<g '+tip(cat+' · '+month(m)+'\n₹'+fmt(v)+' crore')+'>'+rect(x+1,y+1,w-2,h-2,c(v),'class="hoverable"',3)+txt(x+w/2,y+h/2+4,fmt(v),'middle','fill:#102347;font-weight:600;font-size:12.5px;pointer-events:none')+'</g>'})
+ });return s});
+ bars('leaders',totals.slice(0,5).map(([t,v])=>[t,v,'FY25   ₹'+fmt(v)+' crore']),{left:151,right:81,col:blue,fmt:v=>fmt(v)});
+ foot('The market year filters the monthly chart and cards. The category filter applies to FY25 only. The two axes use different units. Similar movements do not demonstrate causation.')
+}
+const tooltip=$('#tip');
+document.addEventListener('pointermove',e=>{let target=e.target.closest('[data-tip]');if(!target){tooltip.hidden=true;return}
+ tooltip.textContent=target.dataset.tip;tooltip.hidden=false;
+ let w=tooltip.offsetWidth,h=tooltip.offsetHeight;
+ tooltip.style.left=Math.max(8,e.clientX+16+w>innerWidth?e.clientX-w-16:e.clientX+16)+'px';
+ tooltip.style.top=Math.max(8,e.clientY+16+h>innerHeight?e.clientY-h-16:e.clientY+16)+'px'
+});
+document.documentElement.addEventListener('pointerleave',()=>tooltip.hidden=true);
+document.addEventListener('scroll',()=>tooltip.hidden=true,true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')home()});
+$('#detail').onclick=e=>{if(e.target.id==='detail')home()};
+function fit(){ $('#app').style.zoom=Math.min(1,Math.max(.50,innerWidth/1600)) }
+window.addEventListener('resize',fit);
+fit();init(0)
+</script></body></html>

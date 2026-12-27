@@ -1,0 +1,7 @@
+pandas==2.2.3
+numpy==2.3.5
+Pillow==13.0.0
+pbix-mcp==0.9.154
+pbixray==0.15.6
+playwright==1.62.0
+PyMuPDF==1.26.6

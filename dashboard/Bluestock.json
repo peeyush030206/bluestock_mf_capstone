@@ -1,0 +1,22 @@
+{
+  "name": "Bluestock • Mutual Fund Analytics",
+  "dataColors": [
+    "#354AD1",
+    "#007E79",
+    "#D56920",
+    "#7544BA",
+    "#138AC0",
+    "#AD4063",
+    "#828ADE",
+    "#30776C"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#152851",
+  "tableAccent": "#354AD1",
+  "good": "#007E79",
+  "neutral": "#D58F27",
+  "bad": "#B73B59",
+  "maximum": "#354AD1",
+  "center": "#9FB6FF",
+  "minimum": "#EDF3FF"
+}
